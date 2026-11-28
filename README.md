@@ -26,6 +26,16 @@ Added option `CircuitJS1.setKioskMode(true|false)` to switch to kioskMode
 interrupting simulation. URL parameter have precedence over `setKioskMode` during init
 and is fully compatible backward.
 
+### element labels
+
+Show element labels on the circuit. Option can be triggered from menu *options*
+or through url `?showLabel=true`. Elements are automatically labeled
+(for example R1, R2,etc. for resistors). Label can be edited in element edit popup.
+Label is also exposed through JS interface: `Circuitjs1.getElements() ->  getInfo()`
+For now only Resistors, Capacitors, Inductors, Voltage, Diodes (each
+element class can be easily extended: just add few lines of code, see
+`elementLabelingMods.txt`)
+
 ## Introduction
 
 CircuitJS1 is an electronic circuit simulator that runs in the browser. It was originally written by Paul Falstad as a Java Applet. It was adapted by Iain Sharp to run in the browser using GWT.
