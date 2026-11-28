@@ -256,8 +256,6 @@ class DiodeElm extends CircuitElm {
 			return ei;
 		}
 		int nShift = 0;
-		if (this instanceof ZenerElm)
-			nShift = 1;
 		if (model.readOnly)
 			nShift = -1;
 		if (n == 4 + nShift) {
@@ -298,17 +296,14 @@ class DiodeElm extends CircuitElm {
 			return;
 		}
 		int nShift = 0;
-		if (this instanceof ZenerElm)
-			nShift = 1;
 		if (model.readOnly)
 			nShift = -1;
 		if (n == 4 + nShift) {
 			String newLabel = ei.textf.getText();
-			if (newLabel.equals(label)) {
-				return;
-			} else {
-				label = getLabelSeq(label);
+			if (!newLabel.equals(label)) {
+				label = getLabelSeq(newLabel);
 			}
+			return;
 		}
 		if (n == 3) {
 			if (model.readOnly) {
